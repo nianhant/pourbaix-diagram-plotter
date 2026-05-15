@@ -1,6 +1,8 @@
 # Pourbaix Diagram Plotter
 
-Generate single-metal or alloy Pourbaix diagrams from one small interface.
+Generate single-metal and alloy Pourbaix diagrams for aqueous electrolyte
+conditions, including N-ligand-assisted chemistry such as NH3, glycine, CN-,
+and NO2-, from one small interface.
 
 ## Quick Start
 

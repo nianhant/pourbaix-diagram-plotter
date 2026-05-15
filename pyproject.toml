@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pourbaix-diagram-plotter"
+version = "0.1.0"
+description = "Single-metal and alloy Pourbaix diagram plotting utilities."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ase",
+    "matplotlib",
+    "mp-api",
+    "numpy",
+    "pandas",
+    "pymatgen",
+    "scipy",
+]
+
+[tool.setuptools.packages.find]
+include = ["pourbaix_plotter*"]

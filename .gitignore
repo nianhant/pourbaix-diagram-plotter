@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+figures/
+data/alloy/*_formation_energy.json
+data/single/*_formation_energy.json
+!data/single/Ni_ion_formation_energy.json
+!data/single/Ni_solid_formation_energy.json

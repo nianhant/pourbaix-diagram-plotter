@@ -285,8 +285,8 @@ class PlotAccessories:
         species_colors = {}
         total_solid, total_aq = self.count_total_phases(all_species_tuples)
         
-        warmer_color_map = plt.cm.get_cmap('summer')  # Warmer colors
-        cooler_color_map = plt.cm.get_cmap('cool')  # Cooler colors
+        warmer_color_map = plt.colormaps['summer']  # Warmer colors
+        cooler_color_map = plt.colormaps['cool']  # Cooler colors
         grey_color = to_rgba('grey')
         solid_index = 0
         aq_index = 0

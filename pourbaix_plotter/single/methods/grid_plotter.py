@@ -105,8 +105,8 @@ class GridPlotter:
         return formatted_formula
 
     def get_color_for_label(self,label, i, total_species):        
-        warmer_color_map = plt.cm.get_cmap('summer')  # Warmer colors
-        cooler_color_map = plt.cm.get_cmap('cool')  # Cooler colors
+        warmer_color_map = plt.colormaps['summer']  # Warmer colors
+        cooler_color_map = plt.colormaps['cool']  # Cooler colors
         normalized_index = i / total_species
         if '(s)' in label:
             return warmer_color_map(normalized_index)

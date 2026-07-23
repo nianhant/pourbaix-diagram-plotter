@@ -71,9 +71,15 @@ class GridPlotter:
         Gly_tot = self.data.ligand_concentration['Gly']
         if Gly_tot <= 0:
             return self._large_pL_grid()
-        return (- np.log10(Gly_tot) + (pKa1 - self.pH_grid) 
-                + np.log10(1 + 10 ** (self.pH_grid - pKa1) 
-                           + 1/(10 ** (self.pH_grid - pKa2))))
+
+        denom = (
+            1
+            + 10 ** (pKa2 - self.pH_grid)
+            + 10 ** (pKa1 + pKa2 - 2 * self.pH_grid)
+        )
+
+        return -np.log10(Gly_tot) + np.log10(denom)
+
     def format_formula(self, formula):
         """
         Converts a chemical formula to a LaTeX-friendly format with subscripts.

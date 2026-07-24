@@ -39,8 +39,10 @@ generate_alloy_pourbaix(
 ## Data
 
 The single-metal Ni example includes cached ion and solid formation-energy JSON
-files in `data/single/`. If a required formation-energy file is missing, the
-code fetches it from Materials Project and caches it locally.
+files in `data/single/`. Metal-ligand complex formation energies are shared by
+single-metal and alloy diagrams under `data/common/`. If a required
+formation-energy file is missing, the code fetches it from Materials Project
+and caches it locally.
 
 Set your Materials Project key outside the code:
 
@@ -159,10 +161,11 @@ data/alloy/Ni_Ti_ion_formation_energy.json
 ```
 
 If these files are missing, the code fetches the missing data from Materials
-Project using `MP_API_KEY` or `MAPI_KEY`. The alloy complex data file is:
+Project using `MP_API_KEY` or `MAPI_KEY`. Metal-ligand complex formation
+energies are shared with the single-metal plotter in:
 
 ```text
-data/alloy/metal_complex_del_G.json
+data/common/metal_complex_del_G.json
 ```
 
 Use the same complex-entry schema shown above, and include entries for each

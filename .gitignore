@@ -3,6 +3,10 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 figures/
+!figures/
+figures/*
+!figures/examples/
+!figures/examples/*.png
 data/alloy/*_formation_energy.json
 data/single/*_formation_energy.json
 !data/single/Ni_ion_formation_energy.json

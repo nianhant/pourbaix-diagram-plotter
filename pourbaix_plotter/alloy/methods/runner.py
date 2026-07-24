@@ -9,6 +9,7 @@ from .thermodynamics import PourbaixData, PourbaixAnalyzer
 from .grid import GridMaker
 from .visualization import GridVisualizer, PlotAccessories
 from .utils import parse_composition, format_comp_dict
+from .plot_util import generate_legends
 from .set_publication_style import set_publication_style
 
 
@@ -35,12 +36,17 @@ def plot_pourbaix(metal_1, metal_2, mu_ligand, T, activity, ligand_concentration
         species_grid, all_species_tuples_set = analyzer.analyze_and_plot()
         all_species_tuples_global.update(all_species_tuples_set)
 
-        fig, ax = plt.subplots(figsize=(8, 8))
-        fig.subplots_adjust(left=0.16, right=0.96, bottom=0.14, top=0.96)
+        fig, ax = plt.subplots(figsize=(12, 8))
+        fig.subplots_adjust(left=0.11, right=0.62, bottom=0.14, top=0.96)
         species_colors = PlotAccessories(species_data).get_color_for_label(all_species_tuples_global)
 
         fig, ax = GridVisualizer(grid_maker, pourbaix_data).plot_species_distribution(
-                            species_grid, species_colors, ax=ax, save_fig=False)
+                            species_grid, species_colors, ax=ax, save_fig=False,
+                            label_stable_regions=False)
+        generate_legends(
+            ax, all_species_tuples_global, species_colors,
+            PlotAccessories(species_data), pH_exp_range, V_exp_range
+        )
 
         if save_fig:
             file_name = GridVisualizer(grid_maker, pourbaix_data).format_file_name()
@@ -54,11 +60,15 @@ def plot_pourbaix(metal_1, metal_2, mu_ligand, T, activity, ligand_concentration
             plt.savefig(output_file, bbox_inches='tight')
             if save_pdf:
                 plt.close(fig)
-                fig, ax = plt.subplots(figsize=(8, 8))
-                fig.subplots_adjust(left=0.16, right=0.96, bottom=0.14, top=0.96)
+                fig, ax = plt.subplots(figsize=(12, 8))
+                fig.subplots_adjust(left=0.11, right=0.62, bottom=0.14, top=0.96)
                 GridVisualizer(grid_maker, pourbaix_data).plot_species_distribution(
                     species_grid, species_colors, ax=ax, save_fig=False,
-                    region_style='vector',
+                    label_stable_regions=False, region_style='vector',
+                )
+                generate_legends(
+                    ax, all_species_tuples_global, species_colors,
+                    PlotAccessories(species_data), pH_exp_range, V_exp_range
                 )
                 plt.savefig(output_path / f"{file_stem}.pdf", bbox_inches='tight')
         plt.close()

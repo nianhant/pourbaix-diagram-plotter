@@ -40,7 +40,7 @@ def generate_alloy_pourbaix(
     settings = AlloyPourbaixSettings(
         metals=metals,
         activity=activity,
-        ligands=ligands or {"NH3": 0.02, "NO2": 0.0, "Gly": 0.005, "CN": 0.0},
+        ligands=ligands,# or {"NH3": 0.02, "NO2": 0.0, "Gly": 0.005, "CN": 0.0},
         temperature=temperature,
         output_dir=Path(output_dir) if output_dir else DEFAULT_OUTPUT_DIR / "alloy",
         save_pdf=save_pdf,

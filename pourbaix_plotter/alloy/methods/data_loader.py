@@ -90,9 +90,11 @@ class SpeciesDataLoader:
         return solid_eng, ion_eng
 
     def load_stable_species(self):
-        """Loads stable alloy species."""
+        """Loads a prefiltered species list to reduce alloy combination search time."""
         stable_species_file = os.path.join(self.data_dir, "metal_stable_species.json")
         if os.path.exists(stable_species_file):
             with open(stable_species_file, "r") as f:
                 return json.load(f)
-        return list(self.solid_eng)
+        # Fallback keeps all cached solid and ion entries when no prefiltered list
+        # is provided.
+        return list(self.solid_eng) + list(self.ion_eng)

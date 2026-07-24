@@ -24,6 +24,7 @@ class AlloyPourbaixSettings:
     pH_range: tuple[float, float] = (11.5, 13.5)
     V_range: tuple[float, float] = (-2.0, 2.3)
     data_dir: Path = DATA_DIR / "alloy"
+    complex_data_path: Path = DATA_DIR / "common" / "metal_complex_del_G.json"
     output_dir: Path = DEFAULT_OUTPUT_DIR / "alloy"
     save_pdf: bool = True
 
@@ -58,6 +59,7 @@ def generate_alloy_pourbaix(
         settings.V_range,
         save_fig=True,
         outdir=settings.output_dir,
+        complex_data_path=settings.complex_data_path,
         save_pdf=settings.save_pdf,
     )
     return settings.output_dir / f"{metal_1}_{metal_2}"

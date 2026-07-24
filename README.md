@@ -180,3 +180,8 @@ data/common/metal_complex_del_G.json
 
 Use the same complex-entry schema shown above, and include entries for each
 metal in the alloy pair.
+
+Note: Alloy diagrams may change when `data/alloy/metal_stable_species.json` is
+absent. In that case, the fallback candidate set includes all cached solid and
+aqueous-ion species. Earlier versions used only cached solid species, which
+could accidentally exclude stable aqueous ions from alloy diagrams.

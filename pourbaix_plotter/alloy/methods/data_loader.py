@@ -3,12 +3,17 @@ from .pymatgen_api import get_alloy_ion_formation_energy, get_alloy_solid_format
 import json
 import os
 class SpeciesDataLoader:
-    def __init__(self, metal_1, metal_2, mu_ligand, T, data_dir="data/"):
+    def __init__(self, metal_1, metal_2, mu_ligand, T, data_dir="data/", complex_data_path=None):
         self.metal_1 = metal_1
         self.metal_2 = metal_2
         self.mu_ligand = mu_ligand
         self.T = T
         self.data_dir = data_dir
+        self.complex_data_path = (
+            os.fspath(complex_data_path)
+            if complex_data_path is not None
+            else os.path.join(self.data_dir, "metal_complex_del_G.json")
+        )
         self.metal_reference = {metal_1: metal_1, metal_2: metal_2}
 
         # Load all data
@@ -40,7 +45,7 @@ class SpeciesDataLoader:
 
     def load_metal_complex_data(self):
         """Loads metal complex formation energy data."""
-        return pd.read_json(os.path.join(self.data_dir, "metal_complex_del_G.json"))
+        return pd.read_json(self.complex_data_path)
 
     def create_species(self, row):
         """Formats the species label based on charge balance."""

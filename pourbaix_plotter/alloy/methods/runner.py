@@ -16,8 +16,15 @@ from .set_publication_style import set_publication_style
 set_publication_style()
 
 
-def plot_pourbaix(metal_1, metal_2, mu_ligand, T, activity, ligand_concentration, data_dir, pH_exp_range, V_exp_range, save_fig, outdir, save_pdf=True):
-    species_data = SpeciesDataLoader(metal_1, metal_2, mu_ligand, T, data_dir = data_dir)
+def plot_pourbaix(
+    metal_1, metal_2, mu_ligand, T, activity, ligand_concentration, data_dir,
+    pH_exp_range, V_exp_range, save_fig, outdir, complex_data_path=None,
+    save_pdf=True,
+):
+    species_data = SpeciesDataLoader(
+        metal_1, metal_2, mu_ligand, T,
+        data_dir=data_dir, complex_data_path=complex_data_path,
+    )
     prod_comp_dict = {
     format_comp_dict(parse_composition(alloy)): Composition({
         metal: count / sum(parse_composition(alloy).values())

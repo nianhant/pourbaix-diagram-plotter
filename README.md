@@ -36,6 +36,16 @@ generate_alloy_pourbaix(
 )
 ```
 
+## Example Output
+
+Single-metal Ni Pourbaix diagram:
+
+![Single-metal Ni Pourbaix diagram](figures/single/Ni/Ni-single-pourbaix_T=298.15_activity=1e-04_NH3=0.02M_NO2=0M_Gly=0.1M_CN=0M.png)
+
+Ti-Ni alloy Pourbaix diagram:
+
+![Ti-Ni alloy Pourbaix diagram](figures/alloy/Ni_Ti/Ti0.5%20Ni0.5_NH3=0.02M_Gly=0.1M_CN=0.0M_activity=1e-04M.png)
+
 ## Data
 
 The single-metal Ni example includes cached ion and solid formation-energy JSON
